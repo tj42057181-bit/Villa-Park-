@@ -2,14 +2,16 @@
   "name": "Villa Park Restaurant",
   "short_name": "Villa Park",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111111",
   "theme_color": "#ea580c",
   "icons": [
     {
       "src": "IMG-20261225-WA3072.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
