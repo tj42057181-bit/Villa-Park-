@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa Park Restaurant</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:16px}
+h1{color:orange}.item{background:#222;padding:12px;margin:8px 0;border-radius:12px;display:flex;justify-content:space-between}
+button{background:orange;border:0;padding:8px 12px;border-radius:8px;font-weight:bold}
+#order{width:100%;padding:16px;font-size:18px;background:#25D366}
+input,select{width:100%;padding:12px;box-sizing:border-box}
+</style></head><body>
+<h1>Villa Park Restaurant</h1>
+<p>Open 24/7 • Free Delivery • Near Talmland Shell</p>
+<p>Manager: Yunis Haji</p>
+<div id="menu"></div>
+<h2>Total: KES <span id="total">0</span></h2>
+<input id="name" placeholder="Your name"><br><br>
+<select id="type"><option>Delivery</option><option>Pickup</option></select>
+<br><br><button id="order" onclick="send()">Order on WhatsApp</button>
+<script>
+const items=[["Mandazi + Chai",70],["Chapati + Chai",90],["Black Tea",30],["Chai Dawa",70],["Camel Milk 1L",400],["Ugali Fry",350],["Pilau Fry",430],["Chapati Fry",380],["Ugali Greens/Managu",150],["Kuku",350],["Aleso",450],["Fish Ugali Tilapia",450],["Fish Ugali Filet",500],["Full Pilau",350],["Full Special Pilau",450],["3/4 Pilau",250],["3/4 Pilau Special",350],["Chips",150],["Juice Small Cup",50],["Juice Big Cup",100]];
+let cart={},total=0;
+items.forEach(function(x){menu.innerHTML+='<div class="item"><span>'+x[0]+'<br><b>KES '+x[1]+'</b></span><button onclick="add(\''+x[0]+'\','+x[1]+')">Add</button></div>'});
+function add(n,p){cart[n]=(cart[n]||0)+1;total+=p;document.getElementById('total').textContent=total}
+function send(){let lines=Object.entries(cart).map(function(e){return e[0]+' x'+e[1]}).join("\n");let msg="Hello Villa Park, I am "+name.value+"\n"+lines+"\nTotal: KES "+total+"\n"+type.value+" - Free Delivery";location.href="https://wa.me/254769634500?text="+encodeURIComponent(msg)}
+</script></body></html>
