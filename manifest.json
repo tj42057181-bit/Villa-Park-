@@ -7,6 +7,12 @@
   "theme_color": "#ea580c",
   "icons": [
     {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "IMG-20261227-WA4912.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
