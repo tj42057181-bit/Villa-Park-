@@ -1,0 +1,5 @@
+<button onclick="d(512,'icon.png')">Download 512</button>
+<button onclick="d(192,'icon-192.png')">Download 192</button>
+<script>
+function d(s,n){let c=document.createElement('canvas');c.width=c.height=s;let x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,s,s);x.fillStyle='#ea580c';x.beginPath();x.roundRect(s*.05,s*.05,s*.9,s*.9,s*.18);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font='bold '+(s*.3)+'px Arial';x.fillText('VP',s/2,s*.48);x.font='bold '+(s*.12)+'px Arial';x.fillText('VILLA PARK',s/2,s*.68);let a=document.createElement('a');a.download=n;a.href=c.toDataURL('image/png');a.click()}
+</script>
